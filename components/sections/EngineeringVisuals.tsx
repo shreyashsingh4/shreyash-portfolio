@@ -7,7 +7,6 @@ import {
   Database,
   GitBranch,
   Layers,
-  Server,
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
