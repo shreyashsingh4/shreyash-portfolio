@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+--background: #09090b;
+--foreground: #f8fafc;
+--card: #111116;
+--card-hover: #18181f;
+--border: #22222b;
+--muted: #94a3b8;
+}
+
+html {
+scroll-behavior: smooth;
+color-scheme: dark;
+}
+
+@keyframes skyOrbDriftA {
+0%,
+100% {
+transform: translate3d(0, 0, 0) scale(1);
+opacity: 0.45;
+}
+50% {
+transform: translate3d(42px, -30px, 0) scale(1.08);
+opacity: 0.68;
+}
+}
+
+@keyframes skyOrbDriftB {
+0%,
+100% {
+transform: translate3d(0, 0, 0) scale(1);
+opacity: 0.32;
+}
+50% {
+transform: translate3d(-36px, 26px, 0) scale(1.06);
+opacity: 0.55;
+}
+}
+
+@keyframes skyScanSweep {
+0% {
+transform: translate3d(-120%, 0, 0) rotate(-14deg);
+opacity: 0;
+}
+20% {
+opacity: 0.25;
+}
+80% {
+opacity: 0.25;
+}
+100% {
+transform: translate3d(180%, 0, 0) rotate(-14deg);
+opacity: 0;
+}
+}
+
+@keyframes skyPacketFlow {
+0% {
+transform: translateX(-100%);
+}
+100% {
+transform: translateX(350%);
+}
+}
+
+.animate-gold-orb-a {
+animation: skyOrbDriftA 14s ease-in-out infinite;
+}
+
+.animate-gold-orb-b {
+animation: skyOrbDriftB 18s ease-in-out infinite;
+}
+
+.animate-gold-scan {
+animation: skyScanSweep 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-gold-packet {
+animation: skyPacketFlow 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+html {
+scroll-behavior: auto;
+}
+*,
+*::before,
+*::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}
+
+body {
+background-color: #09090b;
+color: #f8fafc;
+font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+overflow-x: hidden;
+}
